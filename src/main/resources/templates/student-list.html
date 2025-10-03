@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách học viên</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h2 {
+            margin-bottom: 10px;
+        }
+        form.search-form {
+            margin-bottom: 15px;
+        }
+        input[type="text"] {
+            padding: 6px;
+            width: 200px; border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        button { padding: 6px 10px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px; text-align: center;
+        }
+        th {
+            background: #f0f0f0;
+        }
+        a { padding: 4px 8px;
+            text-decoration: none;
+            border-radius: 3px;
+            font-size: 13px;
+        }
+
+    </style>
+</head>
+<body>
+<h2>Danh sách học viên</h2>
+
+<!-- Form tìm kiếm -->
+<form th:action="@{/students/search}" method="get" class="search-form">
+    <input type="text" name="keyword" th:value="${keyword}" placeholder="Nhập tên học viên..."/>
+    <button type="submit">Tìm kiếm</button>
+</form>
+
+<a th:href="@{/students/new}" class="btn-add">Thêm học viên</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>#</th>
+        <th>Tên</th>
+        <th>Mô tả</th>
+        <th>Đánh gá</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="student : ${students}">
+        <td th:text="${student.id}"></td>
+        <td th:text="${student.name}"></td>
+        <td th:text="${student.moTa}"></td>
+        <td th:text="${student.danhGia}"></td>
+        <td>
+            <a th:href="@{'/students/' + ${student.id}}" >Xem</a>
+            <a th:href="@{'/students/edit/' + ${student.id}}" >Sửa</a>
+            <a th:href="@{'/students/delete/' + ${student.id}}"
+               onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
